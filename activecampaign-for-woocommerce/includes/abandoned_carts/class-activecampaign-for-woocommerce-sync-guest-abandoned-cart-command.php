@@ -254,13 +254,13 @@ class Activecampaign_For_Woocommerce_Sync_Guest_Abandoned_Cart_Command implement
 			return false;
 		}
 
-		$this->customer_first_name = self::get_request_data( 'first_name' );
+		$this->customer_first_name = mb_substr( sanitize_text_field( (string) self::get_request_data( 'first_name' ) ), 0, 255 );
 		if ( empty( $this->customer_first_name ) ) {
 			// this is allowed to be empty
 			$this->customer_first_name = '';
 		}
 
-		$this->customer_last_name = self::get_request_data( 'last_name' );
+		$this->customer_last_name = mb_substr( sanitize_text_field( (string) self::get_request_data( 'last_name' ) ), 0, 255 );
 		if ( empty( $this->customer_last_name ) ) {
 			// this is allowed to be empty
 			$this->customer_last_name = '';

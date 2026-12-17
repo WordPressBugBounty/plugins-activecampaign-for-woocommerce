@@ -2,8 +2,8 @@
 Contributors: acteamintegrations, bartboy011
 Tags: email marketing, ecommerce, woocommerce, activecampaign, abandoned cart
 Requires at least: 7.0
-Tested up to: 7.1.3
-Stable tag: 3.1.0
+Tested up to: 7.2
+Stable tag: 3.1.1
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -88,6 +88,9 @@ Showcase specific product catalogs in your marketing emails.
 10. Click "Update Settings".
 
 == Changelog ==
+
+= 3.1.1 2026-12-16 =
+* Security: the Support page log viewer and the abandoned-cart error logging have been hardened; updating is recommended
 
 = 3.1.0 2026-11-04 =
 * Fix: while ActiveCampaign could not be reached, admin pages could wait up to a minute on every load for the plan check; the plugin now keeps the last known features and checks again every 15 minutes
@@ -203,6 +206,9 @@ Showcase specific product catalogs in your marketing emails.
 See CHANGELOG file for all changes
 
 == Upgrade Notice ==
+
+= 3.1.1 =
+Security hardening release. Updating is recommended.
 
 = 3.0.1 =
 Requires PHP 8.1, WordPress 7.0 and WooCommerce 10.0 or newer. Stores on older versions will not receive this update and keep running 2.11.x. Settings and connection are preserved on update.

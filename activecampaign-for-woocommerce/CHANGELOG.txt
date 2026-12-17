@@ -2,6 +2,9 @@
 
 **ActiveCampaign for WooCommerce**
 
+= 3.1.1 2026-12-16 =
+* Security: the Support page log viewer and the abandoned-cart error logging have been hardened; updating is recommended
+
 = 3.1.0 2026-11-04 =
 * Fix: while ActiveCampaign could not be reached, admin pages could wait up to a minute on every load for the plan check; the plugin now keeps the last known features and checks again every 15 minutes
 * Fix: the ActiveCampaign Data box on the order and subscription pages no longer keeps the page waiting when ActiveCampaign cannot be reached; it shows "Temporarily unavailable" instead

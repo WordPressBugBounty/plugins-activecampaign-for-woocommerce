@@ -313,7 +313,7 @@ trait Activecampaign_For_Woocommerce_Abandoned_Cart_Utilities {
 					'Abandoned cart: There was an error creating/updating an abandoned cart record.',
 					array(
 						'wpdb_last_error' => $wpdb->last_error,
-						'data'            => $data,
+						// Do not log the row: it holds raw visitor input and PII.
 						'stored_id'       => $stored_id,
 					)
 				);

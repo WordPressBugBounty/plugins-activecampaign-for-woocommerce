@@ -589,18 +589,17 @@ trait Activecampaign_For_Woocommerce_Admin_Status {
 				$data['viewed_log']           = $first_value;
 				$data['viewed_log_full_path'] = $data['logdir'] . $data['viewed_log'];// load the first log file
 
-				ob_start();
-				include $data['viewed_log_full_path'];
-				$data['viewed_log_show_log'] = ob_get_contents();
-				ob_end_clean();
+				// Read as text. Never include: log files contain visitor-supplied data.
+				$data['viewed_log_show_log'] = file_get_contents( $data['viewed_log_full_path'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 			} elseif ( isset( $post_data['log_file'] ) && ! empty( $post_data['log_file'] ) ) {
-				$data['viewed_log']           = basename( $post_data['log_file'] );
-				$data['viewed_log_full_path'] = $data['logdir'] . $data['viewed_log'];
+				$requested_log = basename( $post_data['log_file'] );
 
-				ob_start();
-				include $data['viewed_log_full_path'];
-				$data['viewed_log_show_log'] = ob_get_contents();
-				ob_end_clean();
+				// Only open files from the filtered plugin log list.
+				if ( in_array( $requested_log, $logs, true ) ) {
+					$data['viewed_log']           = $requested_log;
+					$data['viewed_log_full_path'] = $data['logdir'] . $data['viewed_log'];
+					$data['viewed_log_show_log']  = file_get_contents( $data['viewed_log_full_path'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+				}
 			}
 
 			if ( isset( $post_data['save'] ) && 'Save' === $post_data['save'] ) {

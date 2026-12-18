@@ -324,10 +324,10 @@ trait Activecampaign_For_Woocommerce_Abandoned_Cart_Utilities {
 			$logger->warning(
 				'Abandoned cart: There was an error attempting to save this abandoned cart to the database.',
 				array(
-					'message'       => $t->getMessage(),
+					// Do not log the row: it holds raw visitor input and PII.
+					'message' => $t->getMessage(),
 					'stored_id (if set this was an update)' => $stored_id,
-					'customer_data' => $data,
-					'trace'         => $logger->clean_trace( $t->getTrace() ),
+					'trace'   => $logger->clean_trace( $t->getTrace() ),
 				)
 			);
 		}

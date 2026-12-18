@@ -285,9 +285,9 @@ class Activecampaign_For_Woocommerce_Save_Abandoned_Cart_Command implements Sync
 				$this->logger->warning(
 					'Save abandoned cart command: There was an error attempting to save this abandoned cart',
 					array(
-						'message'       => $t->getMessage(),
-						'customer_data' => $customer_data,
-						'trace'         => $this->logger->clean_trace( $t->getTrace() ),
+						// Do not log customer_data: it holds raw visitor input and PII.
+						'message' => $t->getMessage(),
+						'trace'   => $this->logger->clean_trace( $t->getTrace() ),
 					)
 				);
 			}
@@ -299,9 +299,9 @@ class Activecampaign_For_Woocommerce_Save_Abandoned_Cart_Command implements Sync
 				$this->logger->warning(
 					'Save abandoned cart command: There was an error checking and clearing the abandoned cart',
 					array(
-						'message'       => $t->getMessage(),
-						'customer_data' => $customer_data,
-						'trace'         => $this->logger->clean_trace( $t->getTrace() ),
+						// Do not log customer_data: it holds raw visitor input and PII.
+						'message' => $t->getMessage(),
+						'trace'   => $this->logger->clean_trace( $t->getTrace() ),
 					)
 				);
 			}
@@ -348,9 +348,9 @@ class Activecampaign_For_Woocommerce_Save_Abandoned_Cart_Command implements Sync
 				$this->logger->warning(
 					'Save abandoned cart command: There was an error attempting to save this abandoned cart',
 					array(
-						'message'       => $t->getMessage(),
-						'customer_data' => $customer_data,
-						'trace'         => $this->logger->clean_trace( $t->getTrace() ),
+						// Do not log customer_data: it holds raw visitor input and PII.
+						'message' => $t->getMessage(),
+						'trace'   => $this->logger->clean_trace( $t->getTrace() ),
 					)
 				);
 			}

@@ -201,8 +201,8 @@ class Activecampaign_For_Woocommerce_New_Order_Created_Event {
 			$this->logger->debug(
 				'New order meta update event triggered',
 				array(
+					// Do not log $data: it is the posted checkout form (visitor input and PII).
 					'order_id' => $order_id,
-					'data'     => $data,
 				)
 			);
 

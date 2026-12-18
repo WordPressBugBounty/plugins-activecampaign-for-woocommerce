@@ -2,6 +2,9 @@
 
 **ActiveCampaign for WooCommerce**
 
+= 3.1.2 2026-12-18 =
+* Security: the Support page log download and the plugin logs have been further hardened; updating is recommended
+
 = 3.1.1 2026-12-16 =
 * Security: the Support page log viewer and the abandoned-cart error logging have been hardened; updating is recommended
 

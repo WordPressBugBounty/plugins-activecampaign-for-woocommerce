@@ -559,6 +559,37 @@ trait Activecampaign_For_Woocommerce_Admin_Status {
 		return $data;
 	}
 
+	/**
+	 * The log files this plugin may show or serve (the allowlist).
+	 *
+	 * @return array
+	 */
+	private function get_plugin_log_files() {
+		return array_filter(
+			WC_Log_Handler_File::get_log_files(),
+			function ( $log ) {
+				return (bool) preg_match( '/activecampaign.for.woocommerce|fatal.error/', $log );
+			}
+		);
+	}
+
+	/**
+	 * Full path of a requested log, or null when the name is not in the allowlist.
+	 *
+	 * @param mixed $requested The log file name from the request.
+	 *
+	 * @return string|null
+	 */
+	public function get_plugin_log_path( $requested ) {
+		$requested = basename( (string) $requested );
+
+		if ( '' === $requested || ! in_array( $requested, $this->get_plugin_log_files(), true ) ) {
+			return null;
+		}
+
+		return wp_upload_dir()['basedir'] . '/wc-logs/' . $requested;
+	}
+
 	private function get_log_data( $data ) {
 		// WC_Log_Handler_File
 		$logger                       = new Logger();
@@ -566,19 +597,11 @@ trait Activecampaign_For_Woocommerce_Admin_Status {
 		$data['viewed_log_full_path'] = null;
 
 		try {
-			$logs           = WC_Log_Handler_File::get_log_files();
+			$logs           = $this->get_plugin_log_files();
 			$data['logdir'] = wp_upload_dir()['basedir'] . '/wc-logs/';
 
 			// Load a log
 			$post_data = $this->extract_post_data();
-
-			foreach ( $logs as $key => $log ) {
-				if (
-					! preg_match( '/activecampaign.for.woocommerce|fatal.error/', $log )
-				) {
-					unset( $logs[ $key ] );
-				}
-			}
 
 			$data['logs'] = $logs;
 
@@ -623,14 +646,23 @@ trait Activecampaign_For_Woocommerce_Admin_Status {
 	 * Saves log data.
 	 */
 	public function download_log_data( ...$args ) {
-		$logger               = new Logger();
-		$viewed_log_full_path = null;
-		$logdir               = wp_upload_dir()['basedir'] . '/wc-logs/';
-		// Load a log
+		$logger = new Logger();
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html( 'You do not have permission to download this file.' ), '', array( 'response' => 403 ) );
+		}
+
+		// Load a log. extract_post_data() returns nothing without a valid nonce.
 		$post_data = $this->extract_post_data();
 
-		if ( isset( $post_data['log_file'] ) && ! empty( $post_data['log_file'] ) ) {
-			$viewed_log_full_path = $logdir . basename( $post_data['log_file'] );
+		// Only serve files from the plugin log allowlist.
+		$viewed_log_full_path = $this->get_plugin_log_path( isset( $post_data['log_file'] ) ? $post_data['log_file'] : '' );
+
+		if ( null === $viewed_log_full_path ) {
+			$logger->warning( 'Log download refused: the requested file is not an allowed plugin log.' );
+
+			echo 'Unable to read log file.';
+			exit;
 		}
 
 		try {
@@ -651,7 +683,8 @@ trait Activecampaign_For_Woocommerce_Admin_Status {
 			flush();
 
 			$wp_filesystem = new WP_Filesystem_Direct( null );
-			$wp_filesystem->get_contents( $viewed_log_full_path );
+			// Sent as an attachment (not rendered); the name is allowlisted above.
+			echo $wp_filesystem->get_contents( $viewed_log_full_path ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		} catch ( Throwable $t ) {
 			$logger->warning(
 				'Unable to read log file for save.',
